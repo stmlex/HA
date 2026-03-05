@@ -58,16 +58,28 @@ influxdb:
       - sensor.livingroom_th2_humidity
       - sensor.livingroom_th2_battery
       - sensor.livingroom_th2_signal_strength
+      - sensor.livingroom_q_lamp_co2
+      - sensor.livingroom_q_lamp_pm1_0
+      - sensor.livingroom_q_lamp_pm2_5
+      - sensor.livingroom_q_lamp_pm10
 
       - sensor.bedroom_th2_temperature
       - sensor.bedroom_th2_humidity
       - sensor.bedroom_th2_battery
       - sensor.bedroom_th2_signal_strength
+      - sensor.bedroom_q_lamp_co2
+      - sensor.bedroom_q_lamp_pm1_0
+      - sensor.bedroom_q_lamp_pm2_5
+      - sensor.bedroom_q_lamp_pm10
 
       - sensor.childrensroom_th2_temperature
       - sensor.childrensroom_th2_humidity
       - sensor.childrensroom_th2_battery
       - sensor.childrensroom_th2_signal_strength
+      - sensor.childrensroom_q_lamp_co2
+      - sensor.childrensroom_q_lamp_pm1_0
+      - sensor.childrensroom_q_lamp_pm2_5
+      - sensor.childrensroom_q_lamp_pm10
 
       - sensor.kitchen_th2_temperature
       - sensor.kitchen_th2_humidity

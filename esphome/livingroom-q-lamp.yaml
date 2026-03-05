@@ -1,0 +1,15 @@
+substitutions:
+  node_name: livingroom-q-lamp
+  area_name: "Гостиная"
+  api_key: "NtfxzXeXBPP46MuceKi2LDHssjQzI9tedEXQ0TgDsnE="
+  ota_password: "3cf15b3359094b3bdca24b39eb9fc141"
+
+packages:
+  common: !include
+    file: common/common.yaml
+  rgb-lamp: !include
+    file: common/q_lamp.yaml
+
+openthread:
+  tlv: !secret openthread_tlv
+    

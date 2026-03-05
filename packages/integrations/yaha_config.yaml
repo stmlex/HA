@@ -9,28 +9,35 @@ yandex_smart_home:
       - climate.childrensroom_ntrv16
       - input_text.smart_button2
       - sensor.childrensroom_th2_temperature
-      - media_player.televizor_v_detskoi_2
+      - media_player.childrensroom_tv
       - humidifier.childrenroom
-      - climate.childrens_q_lamp_air_cooler
-      - light.childrens_q_lamp_rgb_lamp
+      - climate.childrensroom_q_lamp_air_cooler
+      - light.childrensroom_q_lamp_rgb_lamp
+      - sensor.childrensroom_q_lamp_co2
+      - sensor.childrensroom_q_lamp_pm2_5
       # bedroom
       - climate.bedroom_ntrv16
       - sensor.bedroom_th2_temperature
-      - media_player.televizor_v_spalne_2
+      - media_player.bedroom_tv
       - humidifier.bedroom
       - light.bedroom_q_lamp_rgb_lamp
       - climate.bedroom_q_lamp_air_cooler
       - button.bedroom_q_lamp_garland_power
       - vacuum.viomi_se
       - input_text.smart_button1
+      - sensor.bedroom_q_lamp_co2
+      - sensor.bedroom_q_lamp_pm2_5
       # livingroom
       - climate.livingroom_ntrv16
       - sensor.livingroom_th2_temperature
-      - media_player.televizor_v_gostinoi_2
+      - media_player.livingroom_tv
+      - remote.livingroom_tv
       - humidifier.livingroom
-      - light.night_light_livingroom_rgb_lamp
+      - light.livingroom_q_lamp_rgb_lamp
       - sensor.xerox_b215_multifunction_printer
       - light.mini_smart_switch1
+      - sensor.livingroom_q_lamp_co2
+      - sensor.livingroom_q_lamp_pm2_5
       # bathroom
       - switch.bathroom_gidrolock
       - sensor.bathroom_warp_hot_water_total
@@ -47,7 +54,7 @@ yandex_smart_home:
       # kitchen
       - climate.kitchen_ntrv16
       - sensor.kitchen_th2_temperature
-      - media_player.televizor_na_kukhne_2
+      - media_player.kitchen_tv
       - light.mini_smart_switch2
       # balcony
       - sensor.balcony_th2_temperature
@@ -81,6 +88,19 @@ yandex_smart_home:
         - type: illumination
           entity: sensor.main_door_illuminance
     # childrensroom
+    sensor.childrensroom_q_lamp_co2:
+      name: Углекислый газ
+      room: Детская
+    sensor.childrensroom_q_lamp_pm2_5:
+      name: Частицы
+      room: Детская
+      properties:
+        - type: pm1_density
+          entity: sensor.childrensroom_q_lamp_pm1_0
+        - type: pm2.5_density
+          entity: sensor.childrensroom_q_lamp_pm2_5
+        - type: pm10_density
+          entity: sensor.childrensroom_q_lamp_pm10
     climate.childrensroom_ntrv16:
       name: Батарея
       room: Детская
@@ -88,12 +108,12 @@ yandex_smart_home:
       device_class: button
       name: Кнопка
       room: Детская
-    climate.childrens_q_lamp_air_cooler:
+    climate.childrensroom_q_lamp_air_cooler:
       name: Кондиционер
       room: Детская
       turn_on:
         action: climate.set_hvac_mode
-        entity_id: climate.childrens_q_lamp_air_cooler
+        entity_id: climate.childrensroom_q_lamp_air_cooler
         data:
           hvac_mode: cool
     humidifier.childrenroom:
@@ -112,7 +132,7 @@ yandex_smart_home:
           entity: sensor.childrensroom_th2_humidity
         - type: battery_level
           entity: sensor.childrensroom_th2_battery
-    light.childrens_q_lamp_rgb_lamp:
+    light.childrensroom_q_lamp_rgb_lamp:
       name: "Лампа"
       room: "Детская"
       modes:
@@ -125,7 +145,7 @@ yandex_smart_home:
             - "Rainbow"
           garland:
             - "Fireworks"
-    media_player.televizor_v_detskoi_2:
+    media_player.childrensroom_tv:
       name: Телевизор
       room: Детская
     # bedroom
@@ -165,6 +185,19 @@ yandex_smart_home:
       properties:
         - type: water_level
           entity: sensor.humidifier_bedroom_water_level
+    sensor.bedroom_q_lamp_co2:
+      name: Углекислый газ
+      room: Спальня
+    sensor.bedroom_q_lamp_pm2_5:
+      name: Частицы
+      room: Спальня
+      properties:
+        - type: pm1_density
+          entity: sensor.bedroom_q_lamp_pm1_0
+        - type: pm2.5_density
+          entity: sensor.bedroom_q_lamp_pm2_5
+        - type: pm10_density
+          entity: sensor.bedroom_q_lamp_pm10
     sensor.bedroom_th2_temperature:
       name: Спальня
       room: Спальня
@@ -188,10 +221,23 @@ yandex_smart_home:
             - "Rainbow"
           garland:
             - "Fireworks"
-    media_player.televizor_v_spalne_2:
+    media_player.bedroom_tv:
       name: Телевизор
       room: Спальня
     # livingroom
+    sensor.livingroom_q_lamp_co2:
+      name: Углекислый газ
+      room: Гостиная
+    sensor.livingroom_q_lamp_pm2_5:
+      name: Частицы
+      room: Гостиная
+      properties:
+        - type: pm1_density
+          entity: sensor.livingroom_q_lamp_pm1_0
+        - type: pm2.5_density
+          entity: sensor.livingroom_q_lamp_pm2_5
+        - type: pm10_density
+          entity: sensor.livingroom_q_lamp_pm10
     climate.livingroom_ntrv16:
       name: Батарея
       room: Гостиная
@@ -220,7 +266,7 @@ yandex_smart_home:
     light.mini_smart_switch2:
       name: "Гирлянда"
       room: "Кухня"
-    light.night_light_livingroom_rgb_lamp:
+    light.livingroom_q_lamp_rgb_lamp:
       name: "Лампа"
       room: "Гостиная"
       modes:
@@ -233,7 +279,10 @@ yandex_smart_home:
             - "Rainbow"
           garland:
             - "Fireworks"
-    media_player.televizor_v_gostinoi_2:
+    media_player.livingroom_tv:
+      name: Телевизор
+      room: Гостиная
+    remote.livingroom_tv:
       name: Телевизор
       room: Гостиная
     # bathroom
@@ -335,7 +384,7 @@ yandex_smart_home:
           entity: sensor.kitchen_th2_humidity
         - type: battery_level
           entity: sensor.kitchen_th2_battery
-    media_player.televizor_na_kukhne_2:
+    media_player.kitchen_tv:
       name: Телевизор
       room: Кухня
     # balcony

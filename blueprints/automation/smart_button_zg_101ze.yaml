@@ -9,7 +9,7 @@ blueprint:
       selector:
         device:
           integration: zha
-          manufacturer:  HOBEIAN
+          manufacturer: HOBEIAN
           model: ZG-101ZL
           multiple: false
     button_one_short_press:
@@ -33,27 +33,27 @@ blueprint:
 mode: restart
 max_exceeded: silent
 trigger:
-- platform: event
-  event_type: zha_event
-  event_data:
-    device_id: !input 1button_scene_switch
+  - platform: event
+    event_type: zha_event
+    event_data:
+      device_id: !input 1button_scene_switch
 action:
-- variables:
-    command: '{{ trigger.event.data.command }}'
-    endpoint_id: '{{ trigger.event.data.endpoint_id }}'
-- choose:
-  - conditions: '{{ command == ''toggle'' }}'
-    sequence:
-    - choose:
-      - conditions: '{{ endpoint_id == 1 }}'
-        sequence: !input button_one_short_press
-  - conditions: '{{ command == ''on'' }}'
-    sequence:
-    - choose:
-      - conditions: '{{ endpoint_id == 1 }}'
-        sequence: !input button_one_double_press
-  - conditions: '{{ command == ''off'' }}'
-    sequence:
-    - choose:
-      - conditions: '{{ endpoint_id == 1 }}'
-        sequence: !input button_one_long_press
+  - variables:
+      command: "{{ trigger.event.data.command }}"
+      endpoint_id: "{{ trigger.event.data.endpoint_id }}"
+  - choose:
+      - conditions: "{{ command == 'toggle' }}"
+        sequence:
+          - choose:
+              - conditions: "{{ endpoint_id == 1 }}"
+                sequence: !input button_one_short_press
+      - conditions: "{{ command == 'on' }}"
+        sequence:
+          - choose:
+              - conditions: "{{ endpoint_id == 1 }}"
+                sequence: !input button_one_double_press
+      - conditions: "{{ command == 'off' }}"
+        sequence:
+          - choose:
+              - conditions: "{{ endpoint_id == 1 }}"
+                sequence: !input button_one_long_press

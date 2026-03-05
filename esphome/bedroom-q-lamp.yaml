@@ -1,0 +1,14 @@
+substitutions:
+  node_name: bedroom-q-lamp
+  area_name: "Спальня"
+  api_key: "p3hlaTdtt2hbwFZuCE4vFyc/GFx6V9fRQPR1JkE9AU8="
+  ota_password: "74b577fda77ed1a52189760936b516a3"
+  
+packages:
+  common: !include
+    file: common/common.yaml
+  rgb-lamp: !include
+    file: common/q_lamp.yaml
+
+openthread:
+  tlv: !secret openthread_tlv
