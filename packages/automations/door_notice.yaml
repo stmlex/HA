@@ -1,0 +1,16 @@
+automation door:
+  - id: "Door_to_open"
+    alias: "Door is open"
+    description: ""
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.main_door
+        to: "on"
+    condition: []
+    actions:
+      - action: notify.mobile_app_22071212ag
+        metadata: {}
+        data:
+          title: Door
+          message: >
+            🚪

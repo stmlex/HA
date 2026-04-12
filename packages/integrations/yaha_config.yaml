@@ -6,7 +6,7 @@ yandex_smart_home:
       - sensor.energy_meter_total_t2
       - binary_sensor.main_door
       # childrensroom
-      - climate.childrensroom_ntrv16
+      # - climate.childrensroom_ntrv16
       - input_text.smart_button2
       - sensor.childrensroom_th2_temperature
       - media_player.childrensroom_tv
@@ -16,7 +16,7 @@ yandex_smart_home:
       - sensor.childrensroom_q_lamp_co2
       - sensor.childrensroom_q_lamp_pm2_5
       # bedroom
-      - climate.bedroom_ntrv16
+      # - climate.bedroom_ntrv16
       - sensor.bedroom_th2_temperature
       - media_player.bedroom_tv
       - humidifier.bedroom
@@ -28,7 +28,7 @@ yandex_smart_home:
       - sensor.bedroom_q_lamp_co2
       - sensor.bedroom_q_lamp_pm2_5
       # livingroom
-      - climate.livingroom_ntrv16
+      # - climate.livingroom_ntrv16
       - sensor.livingroom_th2_temperature
       - media_player.livingroom_tv
       - remote.livingroom_tv
@@ -52,10 +52,13 @@ yandex_smart_home:
       - sensor.toilet_warp_hot_water_temperature
       - sensor.toilet_warp_cold_water_temperature
       # kitchen
-      - climate.kitchen_ntrv16
+      # - climate.kitchen_ntrv16
       - sensor.kitchen_th2_temperature
       - media_player.kitchen_tv
       - light.mini_smart_switch2
+      - light.kitchen_q_lamp_rgb_lamp
+      - sensor.kitchen_q_lamp_co2
+      - sensor.kitchen_q_lamp_pm2_5
       # balcony
       - sensor.balcony_th2_temperature
 
@@ -101,9 +104,9 @@ yandex_smart_home:
           entity: sensor.childrensroom_q_lamp_pm2_5
         - type: pm10_density
           entity: sensor.childrensroom_q_lamp_pm10
-    climate.childrensroom_ntrv16:
-      name: Батарея
-      room: Детская
+    # climate.childrensroom_ntrv16:
+    #   name: Батарея
+    #   room: Детская
     input_text.smart_button2:
       device_class: button
       name: Кнопка
@@ -149,9 +152,9 @@ yandex_smart_home:
       name: Телевизор
       room: Детская
     # bedroom
-    climate.bedroom_ntrv16:
-      name: Батарея
-      room: Спальня
+    # climate.bedroom_ntrv16:
+    #   name: Батарея
+    #   room: Спальня
     input_text.smart_button1:
       device_class: button
       name: Кнопка
@@ -171,14 +174,6 @@ yandex_smart_home:
     button.bedroom_q_lamp_garland_power:
       name: Гирлянда
       room: Спальня
-      # custom_toggles:
-      # backlight:
-      #   turn_on:
-      #     service: button.press
-      #     entity_id: button.garland_effect
-      #   turn_off:
-      #     service: button.press
-      #     entity_id: button.garland_effect
     humidifier.bedroom:
       name: Увлажнитель
       room: Спальня
@@ -238,9 +233,9 @@ yandex_smart_home:
           entity: sensor.livingroom_q_lamp_pm2_5
         - type: pm10_density
           entity: sensor.livingroom_q_lamp_pm10
-    climate.livingroom_ntrv16:
-      name: Батарея
-      room: Гостиная
+    # climate.livingroom_ntrv16:
+    #   name: Батарея
+    #   room: Гостиная
     humidifier.livingroom:
       name: Увлажнитель
       room: Гостиная
@@ -371,9 +366,9 @@ yandex_smart_home:
         - type: temperature
           entity: sensor.toilet_warp_cold_water_temperature
     # kitchen
-    climate.kitchen_ntrv16:
-      name: Батарея
-      room: Кухня
+    # climate.kitchen_ntrv16:
+    #   name: Батарея
+    #   room: Кухня
     sensor.kitchen_th2_temperature:
       name: Кухня
       room: Кухня
@@ -387,6 +382,32 @@ yandex_smart_home:
     media_player.kitchen_tv:
       name: Телевизор
       room: Кухня
+    sensor.kitchen_q_lamp_co2:
+      name: Углекислый газ
+      room: Кухня
+    sensor.kitchen_q_lamp_pm2_5:
+      name: Частицы
+      room: Кухня
+      properties:
+        - type: pm1_density
+          entity: sensor.kitchen_q_lamp_pm1_0
+        - type: pm2.5_density
+          entity: sensor.kitchen_q_lamp_pm2_5
+        - type: pm10_density
+          entity: sensor.kitchen_q_lamp_pm10
+    light.kitchen_q_lamp_rgb_lamp:
+      name: "Лампа"
+      room: "Кухня"
+      modes:
+        scene:
+          candle:
+            - "Fire"
+          siren:
+            - "Color_wipe"
+          fantasy:
+            - "Rainbow"
+          garland:
+            - "Fireworks"
     # balcony
     sensor.balcony_th2_temperature:
       name: Балкон

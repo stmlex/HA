@@ -1,46 +1,46 @@
 input_text:
-  toilet_hot_water_state:
-    name: toilet_hot_water_state
-    initial: "unknown"
+  bathroom_hot_water_state:
+    name: bathroom_hot_water_state
+    initial: "unnown"
 
 automation:
-  - id: "sync_toilet_totals"
-    alias: sync_toilet_totals
+  - id: "bathroom_set_hot_water"
+    alias: bathroom_set_hot_water
     description: ""
     mode: single
     variables:
-      hot_water_total: "{{ states('input_number.toilet_set_hot_water') | float }}"
-      cold_water_total: "{{ states('input_number.toilet_set_cold_water') | float }}"
+      hot_water_total: "{{ states('input_number.bathroom_set_hot_water') | float }}"
+      cold_water_total: "{{ states('input_number.bathroom_set_cold_water') | float }}"
     triggers:
       - trigger: state
         entity_id:
-          - button.toilet_warp_sync_totals
+          - button.bathroom_warp_sync_totals
     action:
-      - action: esphome.toilet_warp_set_hot_water_total
+      - action: esphome.bathroom_warp_set_hot_water_total
         data:
           value: "{{ hot_water_total }}"
-      - action: esphome.toilet_warp_set_cold_water_total
+      - action: esphome.bathroom_warp_set_cold_water_total
         data:
           value: "{{ cold_water_total }}"
       - action: telegram_bot.send_message
         data:
           message: >
-            Синхронизация счетчиков воды в туалете:
+            Синхронизация счетчиков воды в ванной:
             горячая: {{ hot_water_total }}m³
             холодная: {{ cold_water_total }}m³
 
-  - id: toilet_hot_water_state_message
-    alias: toilet_hot_water_state_message
+  - id: bathroom_hot_water_state_message
+    alias: bathroom_hot_water_state_message
     description: ""
     variables:
       upper_treshold: 50
       lower_treshold: 40
-      temperature: "{{ states('sensor.toilet_warp_hot_water_temperature') | float }}"
+      temperature: "{{ states('sensor.bathroom_warp_hot_water_temperature') | float }}"
     mode: single
     triggers:
       - trigger: state
         entity_id:
-          - sensor.toilet_warp_hot_water_temperature
+          - sensor.bathroom_warp_hot_water_temperature
     action:
       - choose:
           - conditions:
@@ -49,31 +49,35 @@ automation:
                   {{ temperature > upper_treshold }}
               - condition: template
                 value_template: >
-                  {{ states('input_text.toilet_hot_water_state') != "normal" }}
+                  {{ states('input_text.bathroom_hot_water_state') != "normal" }}
             sequence:
               - action: input_text.set_value
                 target:
-                  entity_id: input_text.toilet_hot_water_state
+                  entity_id: input_text.bathroom_hot_water_state
                 data:
                   value: "normal"
-              - action: telegram_bot.send_message
+              - action: notify.mobile_app_22071212ag
+                metadata: {}
                 data:
+                  title: Bath hot water
                   message: >
-                    Температура воды в туалете в норме: {{ temperature }}°C
+                    Temperature good: {{ temperature }}°C
           - conditions:
               - condition: template
                 value_template: >
                   {{ temperature < lower_treshold }}
               - condition: template
                 value_template: >
-                  {{ states('input_text.toilet_hot_water_state') != "cold" }}
+                  {{ states('input_text.bathroom_hot_water_state') != "cold" }}
             sequence:
               - action: input_text.set_value
                 target:
-                  entity_id: input_text.toilet_hot_water_state
+                  entity_id: input_text.bathroom_hot_water_state
                 data:
                   value: "cold"
-              - action: telegram_bot.send_message
+              - action: notify.mobile_app_22071212ag
+                metadata: {}
                 data:
+                  title: Bath hot water
                   message: >
-                    Температура воды в туалете меньше {{ lower_treshold }}°C
+                    Temperature failure: {{ temperature }}°C

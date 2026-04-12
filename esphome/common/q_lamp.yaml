@@ -3,7 +3,6 @@ esp32:
   framework:
     type: esp-idf
 
-# Enable logging
 logger:
 
 esphome:
@@ -13,11 +12,6 @@ esphome:
       - light.control:
           id: rgb_light
           brightness: 30%
-          # effect: "Fire"
-
-external_components:
-  - source: github://stmlex/esphome_maa@feature/whirlpool
-    components: [ whirlpool, climate_ir ]
 
 i2c:
   sda: GPIO3
@@ -38,7 +32,7 @@ light:
     rgb_order: GRB
     chipset: ws2812
     pin: GPIO20
-    num_leds: 300
+    num_leds: 256
     name: "RGB Lamp"
     restore_mode: RESTORE_DEFAULT_ON
     rmt_symbols: 48
@@ -279,6 +273,27 @@ number:
     id: co2_cal
     icon: "mdi:molecule-co2"
     entity_category: "config"
+  - platform: template
+    id: current_limit
+    name: "Current Limit"
+    min_value: 100
+    max_value: 5000
+    restore_value: true
+    initial_value: 1000
+    unit_of_measurement: "mA"
+    step: 1
+    optimistic: true
+    on_value:
+      then:
+        - light.control:
+            id: rgb_light
+            color_brightness: !lambda |-
+              static constexpr size_t NUM_LEDS = 256;
+              static constexpr float LED_CONSUMPTION = 20; /* mA */
+              static constexpr auto FULL_CONSUMPTION = NUM_LEDS * LED_CONSUMPTION;
+              const auto limit = std::min(x/FULL_CONSUMPTION, 1.f);
+              ESP_LOGI("main", "Brightness limit: %f", limit);
+              return limit;
 
 remote_receiver:
   id: remote_receiver_id
@@ -296,9 +311,3 @@ remote_transmitter:
   carrier_duty_percent: 50%
   non_blocking: true
   rmt_symbols: 48
-
-climate:
-  - platform: whirlpool
-    name: "Air_cooler"
-    model: DG11J1-39
-    transmitter_id: remote_transmitter_id

@@ -13,3 +13,7 @@ packages:
 openthread:
   tlv: !secret openthread_tlv
     
+# esp32_ble_tracker:
+
+# bluetooth_proxy:
+#   active: true

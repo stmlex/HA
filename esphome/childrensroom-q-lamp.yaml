@@ -4,6 +4,10 @@ substitutions:
   api_key: "eF739ASFEfv1cevP09UZOD2Ybi+BqNie+sCORRf43KI="
   ota_password: "6747b666ec4985b11c2edcbcfc83606c1"
 
+external_components:
+  - source: github://stmlex/esphome_maa@feature/whirlpool
+    components: [ whirlpool, climate_ir ]
+
 packages:
   common: !include
     file: common/common.yaml
@@ -12,3 +16,14 @@ packages:
 
 openthread:
   tlv: !secret openthread_tlv
+
+esp32_ble_tracker:
+
+bluetooth_proxy:
+  active: true
+
+climate:
+  - platform: whirlpool
+    name: "Air_cooler"
+    model: DG11J1-39
+    transmitter_id: remote_transmitter_id

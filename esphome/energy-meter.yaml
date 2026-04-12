@@ -17,40 +17,6 @@ logger:
 api:
   encryption:
     key: "1KMOFqNNhyid5ZQgio7PkjQ8/1X0Q8rcrLyo2fUT2nM="
-  services:
-    - service: set_total_t1
-      variables:
-        value: float
-      then:
-        - lambda: |-
-            id(static_total_t1) = value;
-            ESP_LOGD("custom", "set_total_t1 to: %f", value);
-    - service: set_total_t2
-      variables:
-        value: float
-      then:
-        - lambda: |-
-            id(static_total_t2) = value;
-            ESP_LOGD("custom", "set_total_t2 to: %f", value);
-    - service: set_pulse_ratio
-      variables:
-        value: int
-      then:
-        - lambda: |-
-            id(energy_pulse_ratio) = 1 / (double)value;
-            ESP_LOGD("custom", "set_pulse_ratio to: %f", value);
-    - service: set_power_average_factor
-      variables:
-        value: float
-      then:
-        - lambda: |-
-            if((value > 1) or (value < 0)) {
-              ESP_LOGD("ERROR", "wrong power average value!");
-            }
-            else {
-              id(average_factor) = value;
-              ESP_LOGD("custom", "set_power_average_factor to: %f", value);
-            }
 
 ota:
   - platform: esphome
@@ -198,6 +164,33 @@ time:
   - platform: homeassistant
     id: homeassistant_time
     timezone: "Europe/Moscow"
+
+number:
+  - platform: template
+    id: total_t1_set
+    name: "T1 Total"
+    min_value: 1
+    max_value: 999999
+    unit_of_measurement: "kWh"
+    step: 1
+    optimistic: true
+  - platform: template
+    id: total_t2_set
+    name: "T2 Total"
+    min_value: 1
+    max_value: 999999
+    unit_of_measurement: "kWh"
+    step: 1
+    optimistic: true
+
+button:
+  - platform: template
+    name: "Sync Totals"
+    on_press:
+      then:
+        - lambda: |-
+            id(static_total_t1) = id(total_t1_set).state;
+            id(static_total_t2) = id(total_t2_set).state;
 
 # captive_portal:
 # web_server:

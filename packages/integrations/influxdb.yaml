@@ -85,6 +85,10 @@ influxdb:
       - sensor.kitchen_th2_humidity
       - sensor.kitchen_th2_battery
       - sensor.kitchen_th2_signal_strength
+      - sensor.kitchen_q_lamp_co2
+      - sensor.kitchen_q_lamp_pm1_0
+      - sensor.kitchen_q_lamp_pm2_5
+      - sensor.kitchen_q_lamp_pm10
 
       - sensor.balcony_th2_temperature
       - sensor.balcony_th2_humidity

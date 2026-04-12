@@ -1,0 +1,36 @@
+automation meters_totals:
+  - id: "meters_totals"
+    alias: meters_totals
+    description: ""
+    mode: single
+    variables:
+      toilet_hot_total: "{{ states('sensor.toilet_warp_hot_water_total') | float | round(0)}}"
+      toilet_cold_total: "{{ states('sensor.toilet_warp_cold_water_total') | float | round(0) }}"
+      toilet_hot_sn: "{{ states('sensor.toilet_warp_hot_water_sn') | string }}"
+      toilet_cold_sn: "{{ states('sensor.toilet_warp_cold_water_sn') | string }}"
+
+      bathroom_hot_total: "{{ states('sensor.bathroom_warp_hot_water_total') | float | round(0) }}"
+      bathroom_cold_total: "{{ states('sensor.bathroom_warp_cold_water_total') | float | round(0) }}"
+      bathroom_hot_sn: "{{ states('sensor.bathroom_warp_hot_water_sn') | string }}"
+      bathroom_cold_sn: "{{ states('sensor.bathroom_warp_cold_water_sn') | string }}"
+
+      energy_t1_total: "{{ states('sensor.energy_meter_total_t1') | float | round(0) }}"
+      energy_t2_total: "{{ states('sensor.energy_meter_total_t2') | float | round(0) }}"
+    triggers:
+      - trigger: template
+        value_template: "{{ (now().day == 18) and (now().hour == 20) }}"
+    actions:
+    - action: notify.mobile_app_22071212ag
+      metadata: {}
+      data:
+        title: "Meters totals"
+        message: >
+          Cold water:
+            {{bathroom_cold_sn}}: {{bathroom_cold_total}} m³
+            {{toilet_cold_sn}}: {{toilet_cold_total}} m³
+          Hot water:
+            {{bathroom_hot_sn}}: {{bathroom_hot_total}} m³
+            {{toilet_hot_sn}}: {{toilet_hot_total}} m³
+          Energy:
+            T1: {{energy_t1_total}} кВт·ч
+            T2: {{energy_t2_total}} кВт·ч

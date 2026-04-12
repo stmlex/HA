@@ -1,0 +1,32 @@
+esphome:
+  name: kitchen-q-lamp
+  friendly_name: kitchen-q-lamp
+
+esp32:
+  board: esp32-c6-devkitc-1
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "4GfB2JijlZfZMwok6VOoLARHtBz4QlNPgZfWxR4atqw="
+
+ota:
+  - platform: esphome
+    password: "d5fd8b7afa201c59911238c945ca803b"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Kitchen-Q-Lamp Fallback Hotspot"
+    password: "mXK18nhkieQT"
+
+captive_portal:
+    
