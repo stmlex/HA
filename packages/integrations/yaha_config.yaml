@@ -38,6 +38,7 @@ yandex_smart_home:
       - light.mini_smart_switch1
       - sensor.livingroom_q_lamp_co2
       - sensor.livingroom_q_lamp_pm2_5
+      - light.rgb_clock
       # bathroom
       - switch.bathroom_gidrolock
       - sensor.bathroom_warp_hot_water_total
@@ -46,6 +47,7 @@ yandex_smart_home:
       - sensor.bathroom_warp_hot_water_temperature
       - sensor.bathroom_warp_cold_water_temperature
       # toilet
+      - switch.toilet_gidrolock
       - sensor.toilet_th2_temperature
       - sensor.toilet_warp_hot_water_total
       - sensor.toilet_warp_cold_water_total
@@ -325,6 +327,9 @@ yandex_smart_home:
         - type: temperature
           entity: sensor.bathroom_warp_cold_water_temperature
     # toilet
+    switch.toilet_gidrolock:
+      name: Вода
+      room: Туалет
     sensor.toilet_th2_temperature:
       name: Туалет
       room: Туалет

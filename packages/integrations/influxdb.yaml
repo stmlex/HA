@@ -119,8 +119,8 @@ influxdb:
       - sensor.bathroom_warp_hot_water_total
       - sensor.bathroom_warp_cold_water_total
 
-      - sensor.nas_memory_usage_real
-      - sensor.nas_cpu_utilization_total
-      - sensor.nas_volume_1_volume_used
-      - sensor.nas_volume_2_volume_used
-      - sensor.nas_temperature
+      - sensor.nas_memory_usage_real_2
+      - sensor.nas_cpu_utilization_total_2
+      - sensor.nas_volume_1_volume_used_2
+      - sensor.nas_volume_2_volume_used_2
+      - sensor.nas_temperature_2
