@@ -34,8 +34,9 @@ light:
     pin: GPIO20
     num_leds: 256
     name: "RGB Lamp"
-    restore_mode: RESTORE_DEFAULT_ON
+    restore_mode: RESTORE_DEFAULT_OFF
     rmt_symbols: 48
+    color_correct: [60%, 60%, 60%]
     effects:
       - addressable_lambda:
           name: "Fire"
