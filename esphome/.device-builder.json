@@ -1,0 +1,93 @@
+{
+  "_board_id_user_set_migrated": true,
+  "childrensroom-q-lamp.yaml": {
+    "mac_address": "58:E6:C5:18:BD:28"
+  },
+  "toilet-warp.yaml": {
+    "mac_address": "98:A3:16:8F:2B:AC"
+  },
+  "bedroom-q-lamp.yaml": {
+    "mac_address": "58:E6:C5:18:BD:A4"
+  },
+  "bathroom-warp.yaml": {
+    "mac_address": "98:A3:16:8F:2B:A4"
+  },
+  "_dashboard_identity": {
+    "dashboard_id": "4BQNHPerVX6dypsedVIG7gzuR3JeY8dA"
+  },
+  "rgb-clock.yaml": {
+    "mac_address": "2C:F4:32:5D:CA:E5"
+  },
+  "energy-meter.yaml": {
+    "mac_address": "80:65:99:E1:CA:EE"
+  },
+  "livingroom-ntt.yaml": {
+    "mac_address": "E4:B3:23:99:4D:B0"
+  },
+  "_firmware_jobs": [
+    {
+      "job_id": "b0f5ffb68308",
+      "configuration": "livingroom-ntt.yaml",
+      "job_type": "upload",
+      "status": "completed",
+      "created_at": "2026-11-27T19:37:21.145327+00:00",
+      "started_at": "2026-11-27T19:42:52.181801+00:00",
+      "completed_at": "2026-11-27T19:48:25.658839+00:00",
+      "compile_started_at": null,
+      "compile_ended_at": null,
+      "exit_code": 0,
+      "error": null,
+      "port": "OTA",
+      "flash_bootloader": false,
+      "skip_bootloader": false,
+      "is_deferred_install": false,
+      "new_name": "",
+      "depends_on": "d11dc4429be9",
+      "dependency_released": true,
+      "progress": 100,
+      "remote_peer": "",
+      "remote_job_id": "",
+      "remote_peer_label": "",
+      "device_name": "",
+      "device_friendly_name": "",
+      "source": "local",
+      "source_pin_sha256": "",
+      "source_label": "",
+      "source_esphome_version": "",
+      "target_esphome_version": "",
+      "failure_reason": ""
+    },
+    {
+      "job_id": "d11dc4429be9",
+      "configuration": "livingroom-ntt.yaml",
+      "job_type": "compile",
+      "status": "completed",
+      "created_at": "2026-11-27T19:37:21.145135+00:00",
+      "started_at": "2026-11-27T19:37:21.157670+00:00",
+      "completed_at": "2026-11-27T19:42:52.153444+00:00",
+      "compile_started_at": "2026-11-27T19:39:11.210059+00:00",
+      "compile_ended_at": "2026-11-27T19:42:51.697336+00:00",
+      "exit_code": 0,
+      "error": null,
+      "port": "",
+      "flash_bootloader": false,
+      "skip_bootloader": true,
+      "is_deferred_install": false,
+      "new_name": "",
+      "depends_on": "",
+      "dependency_released": false,
+      "progress": 99,
+      "remote_peer": "",
+      "remote_job_id": "",
+      "remote_peer_label": "",
+      "device_name": "",
+      "device_friendly_name": "",
+      "source": "local",
+      "source_pin_sha256": "",
+      "source_label": "",
+      "source_esphome_version": "",
+      "target_esphome_version": "",
+      "failure_reason": ""
+    }
+  ]
+}

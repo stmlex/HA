@@ -1,0 +1,16 @@
+substitutions:
+  node_name: livingroom-ntt
+  area_name: "livingroom"
+  api_key: "idU0p8VeK7YQpMtSgliq5ttXwB3OgYNjdsieQhIdDQI="
+  ota_password: "0ff1aac8ddcc498ff6e452ec92a35e94"
+
+packages:
+  common: !include
+    file: common/common.yaml
+  rgb-lamp: !include
+    # file: common/ntt_test.yaml
+    file: common/ntt/ntt.yaml
+
+openthread:
+  tlv: !secret openthread_tlv
+    

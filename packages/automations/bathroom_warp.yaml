@@ -56,7 +56,7 @@ automation:
                   entity_id: input_text.bathroom_hot_water_state
                 data:
                   value: "normal"
-              - action: notify.mobile_app_22071212ag
+              - action: notify.phone
                 metadata: {}
                 data:
                   title: Bath hot water
@@ -75,7 +75,7 @@ automation:
                   entity_id: input_text.bathroom_hot_water_state
                 data:
                   value: "cold"
-              - action: notify.mobile_app_22071212ag
+              - action: notify.phone
                 metadata: {}
                 data:
                   title: Bath hot water

@@ -8,7 +8,7 @@ automation door:
         to: "on"
     condition: []
     actions:
-      - action: notify.mobile_app_22071212ag
+      - action: notify.phone
         metadata: {}
         data:
           title: Door

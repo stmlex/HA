@@ -1,0 +1,5 @@
+notify:
+  - platform: group
+    name: phone
+    services:
+      - action: mobile_app_mi17tpro

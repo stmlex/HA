@@ -20,7 +20,7 @@ automation meters_totals:
       - trigger: template
         value_template: "{{ (now().day == 18) and (now().hour == 20) }}"
     actions:
-    - action: notify.mobile_app_22071212ag
+    - action: notify.phone
       metadata: {}
       data:
         title: "Meters totals"
