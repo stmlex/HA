@@ -76,9 +76,9 @@ time:
     id: sntp_time
     timezone: Europe/Moscow
     servers:
+      - 192.168.1.3
       - 0.pool.ntp.org
       - 1.pool.ntp.org
-      - 2.pool.ntp.org
 
 esphome:
   on_boot:
